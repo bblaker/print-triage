@@ -1,0 +1,7 @@
+anthropic==2.17.0
+fastapi==0.165.1
+# fastapi 0.165.1 telemetry calls the pre-1.46 opentelemetry logs API
+opentelemetry-api>=1.44,<1.46
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+pillow==13.0.0

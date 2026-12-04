@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Print Triage</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside id="cases-pane">
+    <header class="brand">
+      <h1>Print Triage</h1>
+      <p>Troubleshooting for PrusaSlicer &amp; OrcaSlicer</p>
+    </header>
+    <form id="new-case-form">
+      <input name="title" placeholder="New case, e.g. PETG corners lifting" required maxlength="200">
+      <button type="submit">Start case</button>
+    </form>
+    <ul id="case-list"></ul>
+    <details id="cameras-box">
+      <summary>Cameras</summary>
+      <ul id="camera-list"></ul>
+      <form id="camera-form">
+        <input name="name" placeholder="Name (e.g. MK4 cam)" required>
+        <input name="url" placeholder="http://printer.local/webcam/?action=snapshot" required>
+        <button type="submit">Add camera</button>
+      </form>
+      <p class="hint">Snapshot URLs (JPEG) and MJPEG streams both work.</p>
+    </details>
+  </aside>
+
+  <main id="chat-pane">
+    <div id="empty-state">
+      <h2>Start or pick a case</h2>
+      <p>Describe the problem, attach a photo or camera snapshot, and upload your slicer profile.
+        The assistant works through the problem with you, logs every step, and proposes
+        safety-checked profile changes you can export back to your slicer.</p>
+    </div>
+    <div id="case-view" hidden>
+      <header id="case-header">
+        <input id="case-title" maxlength="200">
+        <div class="case-meta">
+          <label>Material <input id="case-material" placeholder="PETG"></label>
+          <label>Printer <input id="case-printer" placeholder="Prusa MK4"></label>
+          <select id="case-status">
+            <option value="open">Open</option>
+            <option value="resolved">Resolved</option>
+          </select>
+          <a id="report-link" class="button-link" href="#">Report</a>
+          <button id="delete-case" class="danger" title="Delete case">Delete</button>
+        </div>
+      </header>
+      <div id="messages"></div>
+      <form id="chat-form">
+        <div id="attachments"></div>
+        <textarea id="chat-input" rows="3" placeholder="Describe the problem, e.g. PETG keeps warping at the corners on a textured PEI sheet…"></textarea>
+        <div class="chat-actions">
+          <label class="button-link">Attach photo<input type="file" id="image-input" accept="image/*" multiple hidden></label>
+          <select id="camera-select"><option value="">Camera snapshot…</option></select>
+          <span class="spacer"></span>
+          <button type="submit" id="send-btn">Send</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <aside id="side-pane" hidden>
+    <section>
+      <h3>Slicer profiles</h3>
+      <ul id="profile-list" class="items"></ul>
+      <label class="button-link full">Upload profile (.ini, .json, .3mf, Orca bundle)<input type="file" id="profile-input" accept=".ini,.json,.3mf,.orca_printer,.orca_filament,.orca_bundle" multiple hidden></label>
+      <details class="help">
+        <summary>How do I get my profile?</summary>
+        <h4>PrusaSlicer</h4>
+        <ol>
+          <li><b>Best:</b> select the printer, filament and print settings you used, then
+            <b>File → Export → Export Config…</b> (Ctrl+E). This makes one <code>.ini</code> with all three,
+            including unsaved changes.</li>
+          <li>For a problem with one model: <b>File → Save Project As…</b> and upload the <code>.3mf</code>.</li>
+          <li>Saved presets: <b>Help → Show Configuration Folder</b>, then look in
+            <code>print/</code>, <code>filament/</code> and <code>printer/</code> for <code>.ini</code> files.</li>
+          <li><b>File → Export → Export Config Bundle…</b> also works. Print Triage imports the presets
+            that were selected when you exported.</li>
+        </ol>
+        <h4>OrcaSlicer</h4>
+        <ol>
+          <li><b>Best:</b> <b>File → Save Project As…</b> and upload the <code>.3mf</code>. It holds the complete
+            printer, filament and process settings.</li>
+          <li>Saved presets: <b>Help → Show Configuration Folder</b>, then
+            <code>user/&lt;id&gt;/filament</code>, <code>process</code> or <code>machine</code> for <code>.json</code> files.
+            These only hold what you changed from the built-in preset, so the project file gives a fuller picture.</li>
+          <li>Preset bundles: <b>File → Export → Export Preset Bundle</b>, then upload the
+            <code>.orca_printer</code> or <code>.orca_filament</code> file. Each preset in it is imported separately,
+            so a bundle with only the printer, filament and process you used is easiest to work with.</li>
+        </ol>
+        <p>Upload the print, filament and printer settings together if you can. Printer API keys and
+          addresses in a profile are hidden from the assistant.</p>
+      </details>
+      <details id="slicer-browser" hidden>
+        <summary>Import from mounted slicer folder</summary>
+        <input id="slicer-filter" placeholder="Filter…">
+        <ul id="slicer-files" class="items small"></ul>
+      </details>
+      <a id="export-all" class="button-link full" href="#" hidden>Export all profiles (.zip)</a>
+    </section>
+    <section>
+      <h3>Suggested changes</h3>
+      <ul id="change-list" class="items"></ul>
+    </section>
+    <section>
+      <h3>Troubleshooting log</h3>
+      <ul id="step-list" class="items"></ul>
+      <form id="step-form">
+        <input name="action" placeholder="Log something you tried…" required>
+        <button type="submit">Add</button>
+      </form>
+    </section>
+  </aside>
+
+  <dialog id="profile-dialog">
+    <form method="dialog"><button class="close">Close</button></form>
+    <h3 id="profile-dialog-title"></h3>
+    <input id="profile-dialog-filter" placeholder="Filter settings…">
+    <table id="profile-dialog-table"></table>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

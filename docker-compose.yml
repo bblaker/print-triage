@@ -1,0 +1,26 @@
+services:
+  triage:
+    build: .
+    image: print-triage
+    ports:
+      - "8000:8000"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY}
+      # TRIAGE_MODEL: claude-opus-5-5
+      # TRIAGE_EFFORT: medium          # low | medium | high | xhigh | max
+      # TRIAGE_MAX_HOTEND_TEMP: "300"  # hardware ceilings for suggestions
+      # TRIAGE_MAX_BED_TEMP: "120"
+      # Optional: browse slicer presets on this machine. Uncomment together with the
+      # matching volume lines below, and only for slicers installed here. If a source
+      # folder doesn't exist, Docker creates it empty and root-owned, which stops the
+      # slicer from saving its settings later.
+      # TRIAGE_SLICER_PROFILE_DIRS: /slicer/prusaslicer:/slicer/orcaslicer
+    volumes:
+      - triage-data:/data
+      # Read-only slicer config folders (Linux paths shown; see README for macOS/Windows).
+      # - ${HOME}/.config/PrusaSlicer:/slicer/prusaslicer:ro
+      # - ${HOME}/.config/OrcaSlicer:/slicer/orcaslicer:ro
+    restart: unless-stopped
+
+volumes:
+  triage-data:
