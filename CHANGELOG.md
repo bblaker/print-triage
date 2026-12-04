@@ -25,5 +25,5 @@ All notable changes to this project are documented here. The format follows
 - Dockerfile and docker-compose setup.
 - In-app and README instructions for getting profiles out of each slicer.
 
-[Unreleased]: https://github.com/OWNER/print-triage/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OWNER/print-triage/releases/tag/v0.1.0
+[Unreleased]: https://github.com/bblaker/print-triage/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/bblaker/print-triage/releases/tag/v0.1.0
