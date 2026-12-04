@@ -1,0 +1,17 @@
+# Normalize text files to LF in the repo and working tree.
+* text=auto eol=lf
+
+# Slicer files: keep byte-exact (export round-trips depend on it).
+*.3mf binary
+*.orca_printer binary
+*.orca_filament binary
+*.orca_bundle binary
+*.ini text eol=lf
+*.json text eol=lf
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary

@@ -77,10 +77,12 @@ back into your own slicer.
 ## Run with Docker
 
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...
+cp .env.example .env    # then set ANTHROPIC_API_KEY in .env
 docker compose up -d --build
 # open http://localhost:8000
 ```
+
+`.env` is gitignored. Exporting `ANTHROPIC_API_KEY` in your shell works too.
 
 Data (the SQLite database and photos) is stored in the `triage-data` volume.
 
@@ -137,3 +139,10 @@ TRIAGE_DATA_DIR=./data .venv/bin/uvicorn app.main:app --reload
 
 The tests use a scripted stand-in for the Claude client, so they don't need an API key and make
 no network calls.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines, [SECURITY.md](SECURITY.md) for the
+security model and how to report issues, and [CHANGELOG.md](CHANGELOG.md) for release notes.
+
+## License
+
+[MIT](LICENSE)

@@ -1,0 +1,5 @@
+# Tool configuration only; the app is run from source (see README), not installed as a package.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
